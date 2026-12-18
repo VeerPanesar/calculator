@@ -23,3 +23,9 @@ jobs:
 
       - name: Run pytest
         run: python -m pytest -v
+
+      - name: Build Docker image
+        run: docker build -t batch-calculator
+
+      - name: Run Docker container smoke test
+        run: docker run --rm batch-calculator
